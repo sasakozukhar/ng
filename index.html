@@ -1,22 +1,19 @@
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#101b26" />
-    <meta
-      name="description"
-      content="Маленькое новогоднее поздравление для самого дорогого человека."
-    />
+<!DOCTYPE html><html lang="ru" style="--tg-viewport-height: 100vh; --tg-viewport-stable-height: 100vh;"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#101b26">
+    <meta name="description" content="Маленькое новогоднее поздравление для самого дорогого человека.">
     <title>Для тебя — с Новым годом!</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261230">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261230" defer=""></script>
   </head>
   <body>
     <div class="snow" aria-hidden="true"></div>
     <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Включить музыку" aria-pressed="false" title="Музыка">
-      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="sound-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
     </button>
     <div class="opening-effect" id="opening-effect" aria-hidden="true">
       <span class="opening-sparkle opening-sparkle-one" aria-hidden="true">✦</span>
@@ -31,15 +28,22 @@
     </div>
     <div class="ambient ambient-one" aria-hidden="true"></div>
     <div class="ambient ambient-two" aria-hidden="true"></div>
+
     <main>
       <section class="cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-copy">
           <p class="eyebrow"><span aria-hidden="true">✦</span> маленький сюрприз для тебя</p>
-          <h1 id="cover-title">С Новым годом,<br /><em>моя хорошая!</em></h1>
-          <p class="intro">Ты делаешь даже обычные дни чуточку светлее. Тут спрятано кое-что тёплое — специально для тебя. Готова открыть?</p>
-          <button class="primary-button" id="open-letter" type="button">Открыть письмо <span aria-hidden="true">→</span></button>
+          <h1 id="cover-title">С Новым годом,<br><em>моя хорошая!</em></h1>
+          <p class="intro">
+            Ты делаешь даже обычные дни чуточку светлее. Тут спрятано кое-что тёплое —
+            специально для тебя. Готова открыть?
+          </p>
+          <button class="primary-button" id="open-letter" type="button">
+            Открыть письмо <span aria-hidden="true">→</span>
+          </button>
           <p class="hint">лучше открывать с чашкой чего-нибудь вкусного ☕</p>
         </div>
+
         <div class="gift-scene" aria-hidden="true">
           <div class="moon"></div>
           <div class="sparkle sparkle-one">✦</div>
@@ -48,31 +52,45 @@
           <svg class="anime-girls" viewBox="0 0 340 320" focusable="false">
             <defs>
               <g id="anime-chibi">
-                <ellipse cx="110" cy="276" rx="43" ry="8" fill="#0c1620" opacity=".3" />
-                <path d="M58 103C41 56 67 27 108 27c46 0 67 34 52 80 20 48 7 104-18 134l-71-3c-27-33-35-87-13-135Z" fill="#594064" stroke="#392c48" stroke-width="5" stroke-linejoin="round" />
-                <path d="m81 230-3 31-15 13h39l5-44m31 0 7 31 16 13h-42l-7-44" fill="#f3d9d3" stroke="#392c48" stroke-width="4" stroke-linejoin="round" />
-                <path d="m61 275 1 9h43l-2-10m45 1-1 9h43l-3-9" fill="#7a526b" stroke="#392c48" stroke-width="4" stroke-linejoin="round" />
-                <path d="M70 167c10-11 24-17 39-17s31 6 41 17l18 68c-31 25-84 25-115 0l17-68Z" fill="#7797a7" stroke="#392c48" stroke-width="5" stroke-linejoin="round" />
-                <path d="m83 168 26 29 28-29-8 71h-38l-8-71Z" fill="#f1c7d5" />
-                <path d="M70 180c-15 8-24 26-23 45l18 19 18-10-5-42m71-12c15 8 24 26 23 45l-18 19-18-10 5-42" fill="#7797a7" stroke="#392c48" stroke-width="5" stroke-linejoin="round" />
-                <circle cx="48" cy="242" r="10" fill="#ffe0d2" stroke="#392c48" stroke-width="3" />
-                <circle cx="159" cy="242" r="10" fill="#ffe0d2" stroke="#392c48" stroke-width="3" />
-                <ellipse cx="109" cy="104" rx="43" ry="53" fill="#ffe0d2" stroke="#392c48" stroke-width="4" />
-                <path d="M66 96c3-39 24-61 47-61 28 0 47 20 49 57-15-9-24-20-28-34-11 20-37 34-68 38Z" fill="#594064" stroke="#392c48" stroke-width="4" stroke-linejoin="round" />
-                <path d="M69 83c-12-34 7-54 21-58 3 19 1 37-6 53m71 8c14-31 1-52-12-59-5 19-3 37 2 53" fill="#594064" stroke="#392c48" stroke-width="4" stroke-linecap="round" />
-                <path d="M70 73c10-27 30-40 48-40 23 0 39 13 47 38l-16 7c-9-12-19-20-30-24-12 13-27 21-46 25l-3-6Z" fill="#d987a5" stroke="#392c48" stroke-width="4" stroke-linejoin="round" />
-                <circle cx="109" cy="34" r="9" fill="#f2c887" stroke="#392c48" stroke-width="3" />
-                <g class="anime-eyes"><ellipse cx="92" cy="109" rx="6" ry="10" fill="#49334f" /><ellipse cx="126" cy="109" rx="6" ry="10" fill="#49334f" /><circle cx="94" cy="105" r="2.3" fill="#fff8ef" /><circle cx="128" cy="105" r="2.3" fill="#fff8ef" /></g>
-                <ellipse cx="79" cy="126" rx="7" ry="3.5" fill="#ee9fae" opacity=".65" />
-                <ellipse cx="139" cy="126" rx="7" ry="3.5" fill="#ee9fae" opacity=".65" />
-                <path d="M103 134c4 4 9 4 13 0" fill="none" stroke="#a95772" stroke-width="3" stroke-linecap="round" />
-                <path d="M88 164c12 7 29 7 42 0" fill="none" stroke="#f4d9df" stroke-width="4" stroke-linecap="round" />
-                <path d="m144 165 12-10 8 9-12 11 11 7-8 9-14-12" fill="#f1c7d5" />
-                <path d="m155 152 6-9 7 6-5 9" fill="#f3d28f" />
+                <ellipse cx="110" cy="276" rx="43" ry="8" fill="#0c1620" opacity=".3"></ellipse>
+                <path d="M58 103C41 56 67 27 108 27c46 0 67 34 52 80 20 48 7 104-18 134l-71-3c-27-33-35-87-13-135Z" fill="#594064" stroke="#392c48" stroke-width="5" stroke-linejoin="round"></path>
+                <path d="m81 230-3 31-15 13h39l5-44m31 0 7 31 16 13h-42l-7-44" fill="#f3d9d3" stroke="#392c48" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="m61 275 1 9h43l-2-10m45 0-1 10h43l-3-9" fill="#7a526b" stroke="#392c48" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="M70 167c10-11 24-17 39-17s31 6 41 17l18 68c-31 25-84 25-115 0l17-68Z" fill="#7797a7" stroke="#392c48" stroke-width="5" stroke-linejoin="round"></path>
+                <path d="m83 168 26 29 28-29-8 71h-38l-8-71Z" fill="#f1c7d5"></path>
+                <path d="M70 180c-15 8-24 26-23 45l18 19 18-10-5-42m71-12c15 8 24 26 23 45l-18 19-18-10 5-42" fill="#7797a7" stroke="#392c48" stroke-width="5" stroke-linejoin="round"></path>
+                <circle cx="48" cy="242" r="10" fill="#ffe0d2" stroke="#392c48" stroke-width="3"></circle>
+                <circle cx="159" cy="242" r="10" fill="#ffe0d2" stroke="#392c48" stroke-width="3"></circle>
+                <ellipse cx="109" cy="104" rx="43" ry="53" fill="#ffe0d2" stroke="#392c48" stroke-width="4"></ellipse>
+                <path d="M66 96c3-39 24-61 47-61 28 0 47 20 49 57-15-9-24-20-28-34-11 20-37 34-68 38Z" fill="#594064" stroke="#392c48" stroke-width="4" stroke-linejoin="round"></path>
+                <path d="M69 83c-12-34 7-54 21-58 3 19 1 37-6 53m71 8c14-31 1-52-12-59-5 19-3 37 2 53" fill="#594064" stroke="#392c48" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M70 73c10-27 30-40 48-40 23 0 39 13 47 38l-16 7c-9-12-19-20-30-24-12 13-27 21-46 25l-3-6Z" fill="#d987a5" stroke="#392c48" stroke-width="4" stroke-linejoin="round"></path>
+                <circle cx="109" cy="34" r="9" fill="#f2c887" stroke="#392c48" stroke-width="3"></circle>
+                <g class="anime-eyes">
+                  <ellipse cx="92" cy="109" rx="6" ry="10" fill="#49334f"></ellipse>
+                  <ellipse cx="126" cy="109" rx="6" ry="10" fill="#49334f"></ellipse>
+                  <circle cx="94" cy="105" r="2.3" fill="#fff8ef"></circle>
+                  <circle cx="128" cy="105" r="2.3" fill="#fff8ef"></circle>
+                </g>
+                <ellipse cx="79" cy="126" rx="7" ry="3.5" fill="#ee9fae" opacity=".65"></ellipse>
+                <ellipse cx="139" cy="126" rx="7" ry="3.5" fill="#ee9fae" opacity=".65"></ellipse>
+                <path d="M103 134c4 4 9 4 13 0" fill="none" stroke="#a95772" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M88 164c12 7 29 7 42 0" fill="none" stroke="#f4d9df" stroke-width="4" stroke-linecap="round"></path>
+                <path d="m144 165 12-10 8 9-12 11 11 7-8 9-14-12" fill="#f1c7d5"></path>
+                <path d="m155 152 6-9 7 6-5 9" fill="#f3d28f"></path>
               </g>
             </defs>
-            <g class="anime-float anime-float-one"><g transform="translate(3 14) scale(.88)"><use href="#anime-chibi" /></g></g>
-            <g class="anime-float anime-float-two"><g transform="translate(175 87) scale(.58)"><use href="#anime-chibi" /><path d="m151 60 8-10 8 10-8 10-8-10Z" fill="#f3d28f" stroke="#392c48" stroke-width="3" /></g></g>
+            <g class="anime-float anime-float-one">
+              <g transform="translate(3 14) scale(.88)">
+                <use href="#anime-chibi"></use>
+              </g>
+            </g>
+            <g class="anime-float anime-float-two">
+              <g transform="translate(175 87) scale(.58)">
+                <use href="#anime-chibi"></use>
+                <path d="m151 60 8-10 8 10-8 10-8-10Z" fill="#f3d28f" stroke="#392c48" stroke-width="3"></path>
+              </g>
+            </g>
           </svg>
           <div class="tree">
             <span class="tree-star">✦</span>
@@ -91,40 +109,63 @@
         </div>
         <span class="cover-footer">с теплом и обнимашками <span aria-hidden="true">♡</span></span>
       </section>
+
       <section class="letter hidden" id="letter" aria-labelledby="letter-title" aria-hidden="true">
         <header class="letter-header">
           <p class="eyebrow"><span aria-hidden="true">✦</span> от всего сердца</p>
           <h2 id="letter-title">Пусть этот год будет <em>твоим</em></h2>
-          <p class="letter-intro">Я хочу, чтобы в новом году у тебя было побольше поводов улыбаться, дней без спешки и маленьких чудес. Ты очень светлый, добрый и важный для меня человек — пусть рядом будут люди, которые напоминают тебе об этом. Нажимай на открытки: там для тебя ещё несколько пожеланий.</p>
+          <p class="letter-intro">
+            Я хочу, чтобы в новом году у тебя было побольше поводов улыбаться, дней без
+            спешки и маленьких чудес. Ты очень светлый, добрый и важный для меня человек —
+            пусть рядом будут люди, которые напоминают тебе об этом. Нажимай на открытки:
+            там для тебя ещё несколько пожеланий.
+          </p>
         </header>
+
         <div class="wishes" aria-label="Пожелания">
           <button class="wish-card" type="button" aria-expanded="false">
             <span class="wish-icon" aria-hidden="true">☀</span>
             <span class="wish-title">Побольше радости</span>
-            <span class="wish-text">Пусть в каждом месяце найдётся что-то, чего ты ждёшь с радостью: уютные вечера, любимые песни, вкусный чай и неожиданные хорошие новости.</span>
+            <span class="wish-text">
+              Пусть в каждом месяце найдётся что-то, чего ты ждёшь с радостью: уютные
+              вечера, любимые песни, вкусный чай и неожиданные хорошие новости.
+            </span>
             <span class="wish-more">нажми, чтобы прочитать</span>
           </button>
           <button class="wish-card" type="button" aria-expanded="false">
             <span class="wish-icon" aria-hidden="true">♡</span>
             <span class="wish-title">Людей, с которыми тепло</span>
-            <span class="wish-text">Ты заслуживаешь заботы, искреннего смеха и людей, рядом с которыми спокойно быть собой. Пусть они будут рядом почаще.</span>
+            <span class="wish-text">
+              Ты заслуживаешь заботы, искреннего смеха и людей, рядом с которыми спокойно
+              быть собой. Пусть они будут рядом почаще.
+            </span>
             <span class="wish-more">нажми, чтобы прочитать</span>
           </button>
           <button class="wish-card" type="button" aria-expanded="false">
             <span class="wish-icon" aria-hidden="true">✧</span>
             <span class="wish-title">Мечт, которые сбываются</span>
-            <span class="wish-text">Пусть всё, о чём ты тихо мечтаешь, понемногу становится реальностью. А если путь будет небыстрым — пусть у тебя всегда хватает сил и веры в себя.</span>
+            <span class="wish-text">
+              Пусть всё, о чём ты тихо мечтаешь, понемногу становится реальностью. А если
+              путь будет небыстрым — пусть у тебя всегда хватает сил и веры в себя.
+            </span>
             <span class="wish-more">нажми, чтобы прочитать</span>
           </button>
         </div>
+
         <div class="closing">
           <span class="closing-star" aria-hidden="true">✦</span>
-          <p>Ты чудесная — не за что-то, а просто потому что ты есть.<br />Спасибо, что в моей жизни есть ты. Очень тебя ценю и крепко обнимаю!</p>
+          <p>
+            Ты чудесная — не за что-то, а просто потому что ты есть.<br>
+            Спасибо, что в моей жизни есть ты. Очень тебя ценю и крепко обнимаю!
+          </p>
           <span class="signature">Твой Саня <span aria-hidden="true">♡</span></span>
-          <button class="share-button" id="copy-greeting" type="button">Скопировать поздравление</button>
+          <button class="share-button" id="copy-greeting" type="button">
+            Скопировать поздравление
+          </button>
           <p class="toast" id="toast" role="status" aria-live="polite"></p>
         </div>
       </section>
     </main>
-  </body>
-</html>
+  
+
+</body></html>
