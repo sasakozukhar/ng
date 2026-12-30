@@ -1,4 +1,4 @@
-import http from "node:http";
+ import http from "node:http";
 
 const { BOT_TOKEN, WEBHOOK_SECRET, WEB_APP_URL } = process.env;
 const PORT = Number(process.env.PORT ?? 3000);
