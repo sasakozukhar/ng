@@ -12,11 +12,22 @@ const telegram = window.Telegram?.WebApp;
 let audioContext;
 let ambientGain;
 let ambientNodes = [];
-let melodyGain;
-let melodyOscillator;
+let melodyBus;
 let melodyTimer;
 let melodyIndex = 0;
-const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 440];
+const melodyNotes = [
+  587.33, 659.25, 783.99, 659.25,
+  587.33, 493.88, 440, 493.88,
+  587.33, 783.99, 659.25, 587.33,
+  493.88, 440, 392, 440,
+];
+const padChords = [
+  [146.83, 220, 293.66, 369.99],
+  [123.47, 185, 246.94, 293.66],
+  [98, 146.83, 196, 246.94],
+  [110, 164.81, 220, 293.66],
+];
+let padOscillators = [];
 
 function createAmbientSound() {
   if (audioContext) {
@@ -34,42 +45,41 @@ function createAmbientSound() {
   ambientGain.gain.value = 0;
   ambientGain.connect(audioContext.destination);
 
-  melodyOscillator = audioContext.createOscillator();
-  melodyGain = audioContext.createGain();
-  melodyOscillator.type = "triangle";
-  melodyOscillator.frequency.value = melodyNotes[0];
-  melodyGain.gain.value = 0;
-  melodyOscillator.connect(melodyGain);
-  melodyGain.connect(ambientGain);
-  melodyOscillator.start();
+  melodyBus = audioContext.createGain();
+  melodyBus.gain.value = 0.55;
+  melodyBus.connect(ambientGain);
 
-  const chordFilter = audioContext.createBiquadFilter();
-  chordFilter.type = "lowpass";
-  chordFilter.frequency.value = 620;
-  chordFilter.Q.value = 0.7;
-  chordFilter.connect(ambientGain);
+  const echo = audioContext.createDelay(1);
+  const echoOutput = audioContext.createGain();
+  const echoFeedback = audioContext.createGain();
+  echo.delayTime.value = 0.48;
+  echoOutput.gain.value = 0.34;
+  echoFeedback.gain.value = 0.32;
+  melodyBus.connect(echo);
+  echo.connect(echoOutput);
+  echoOutput.connect(ambientGain);
+  echoOutput.connect(echoFeedback);
+  echoFeedback.connect(echo);
 
-  [146.83, 220, 293.66].forEach((frequency, index) => {
+  const padFilter = audioContext.createBiquadFilter();
+  padFilter.type = "lowpass";
+  padFilter.frequency.value = 900;
+  padFilter.Q.value = 0.5;
+  padFilter.connect(ambientGain);
+
+  padChords[0].forEach((frequency, index) => {
     const oscillator = audioContext.createOscillator();
     const oscillatorGain = audioContext.createGain();
-    oscillator.type = index === 1 ? "triangle" : "sine";
+    oscillator.type = index === 3 ? "triangle" : "sine";
     oscillator.frequency.value = frequency;
-    oscillator.detune.value = index * 3 - 3;
-    oscillatorGain.gain.value = 0.03 / (index + 1);
+    oscillator.detune.value = index * 2 - 3;
+    oscillatorGain.gain.value = [0.025, 0.019, 0.015, 0.009][index];
     oscillator.connect(oscillatorGain);
-    oscillatorGain.connect(chordFilter);
+    oscillatorGain.connect(padFilter);
     oscillator.start();
     ambientNodes.push(oscillator);
+    padOscillators.push(oscillator);
   });
-
-  const lfo = audioContext.createOscillator();
-  const lfoGain = audioContext.createGain();
-  lfo.frequency.value = 0.07;
-  lfoGain.gain.value = 55;
-  lfo.connect(lfoGain);
-  lfoGain.connect(chordFilter.frequency);
-  lfo.start();
-  ambientNodes.push(lfo);
 
   const noiseBuffer = audioContext.createBuffer(
     1,
@@ -78,7 +88,7 @@ function createAmbientSound() {
   );
   const noiseData = noiseBuffer.getChannelData(0);
   for (let index = 0; index < noiseData.length; index += 1) {
-    noiseData[index] = (Math.random() * 2 - 1) * 0.18;
+    noiseData[index] = (Math.random() * 2 - 1) * 0.12;
   }
 
   const noise = audioContext.createBufferSource();
@@ -87,27 +97,52 @@ function createAmbientSound() {
   noise.buffer = noiseBuffer;
   noise.loop = true;
   noiseFilter.type = "lowpass";
-  noiseFilter.frequency.value = 240;
-  noiseGain.gain.value = 0.004;
+  noiseFilter.frequency.value = 300;
+  noiseGain.gain.value = 0.01;
   noise.connect(noiseFilter);
   noiseFilter.connect(noiseGain);
   noiseGain.connect(ambientGain);
   noise.start();
   ambientNodes.push(noise);
 
+  const windLfo = audioContext.createOscillator();
+  const windLfoGain = audioContext.createGain();
+  windLfo.frequency.value = 0.06;
+  windLfoGain.gain.value = 110;
+  windLfo.connect(windLfoGain);
+  windLfoGain.connect(noiseFilter.frequency);
+  windLfo.start();
+  ambientNodes.push(windLfo);
 }
 
 function playMelodyNote() {
   const now = audioContext.currentTime;
-  melodyOscillator.frequency.setTargetAtTime(
-    melodyNotes[melodyIndex],
-    now,
-    0.025,
-  );
-  melodyGain.gain.cancelScheduledValues(now);
-  melodyGain.gain.setValueAtTime(0.0001, now);
-  melodyGain.gain.exponentialRampToValueAtTime(0.2, now + 0.04);
-  melodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.58);
+  const chord = padChords[Math.floor(melodyIndex / 4) % padChords.length];
+  padOscillators.forEach((oscillator, index) => {
+    oscillator.frequency.setTargetAtTime(chord[index], now, 0.45);
+  });
+
+  const noteGain = audioContext.createGain();
+  const note = audioContext.createOscillator();
+  const overtone = audioContext.createOscillator();
+  const overtoneGain = audioContext.createGain();
+  note.type = "sine";
+  note.frequency.value = melodyNotes[melodyIndex];
+  overtone.type = "sine";
+  overtone.frequency.value = melodyNotes[melodyIndex] * 2;
+  noteGain.gain.setValueAtTime(0.0001, now);
+  noteGain.gain.exponentialRampToValueAtTime(0.18, now + 0.08);
+  noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+  overtoneGain.gain.value = 0.18;
+  note.connect(noteGain);
+  overtone.connect(overtoneGain);
+  overtoneGain.connect(noteGain);
+  noteGain.connect(melodyBus);
+  note.start(now);
+  overtone.start(now);
+  note.stop(now + 1.1);
+  overtone.stop(now + 1.1);
+
   melodyIndex = (melodyIndex + 1) % melodyNotes.length;
 }
 
@@ -124,7 +159,7 @@ async function startAmbientSound() {
   ambientGain.gain.linearRampToValueAtTime(0.72, now + 1);
   if (!melodyTimer) {
     playMelodyNote();
-    melodyTimer = window.setInterval(playMelodyNote, 760);
+    melodyTimer = window.setInterval(playMelodyNote, 1_100);
   }
   soundToggle.setAttribute("aria-pressed", "true");
   soundToggle.setAttribute("aria-label", "Выключить музыку");
