@@ -43,7 +43,8 @@ async function sendGreeting(chatId) {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
       chat_id: chatId,
-      text: "Пусть сегодняшний день станет чуть теплее.",
+      text: "С Новым годом, дорогая! 🎄✨
+Для тебя приготовлен маленький сюрприз — нажми на кнопку ниже 💌",
       reply_markup: {
         inline_keyboard: [[{
           text: "Открыть подарок",
