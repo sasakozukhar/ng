@@ -65,3 +65,8 @@ Remove-Variable token, tokenSecure, webhookSecret
 ```
 
 В успешном ответе Telegram будет `ok: true`. После этого открой чат с ботом и отправь `/start`.
+
+
+### Текущая конфигурация Cloudflare Builds
+
+Для подключённого Worker выбери репозиторий `sasakozukhar/ng`, ветку `main` и root directory `/bot`. Build command оставь пустым, Deploy command — `npx wrangler deploy`. Cloudflare запускает первый билд при следующем коммите.
