@@ -1,16 +1,28 @@
-<!DOCTYPE html><html lang="ru"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#101b26">
-    <meta name="description" content="Маленькое новогоднее поздравление для самого дорогого человека.">
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101b26" />
+    <meta
+      name="description"
+      content="Маленькое новогоднее поздравление для самого дорогого человека."
+    />
     <title>Для тебя — с Новым годом!</title>
-    <link rel="stylesheet" href="styles.css?v=20261230">
+    <link rel="stylesheet" href="styles.css?v=20261231-touch" />
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="script.js?v=20261230-ambient" defer=""></script>
+    <script src="script.js?v=20261231-touch" defer></script>
   </head>
   <body>
     <div class="snow" aria-hidden="true"></div>
-    <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Включить музыку" aria-pressed="false" title="Музыка">
+    <button
+      class="sound-toggle"
+      id="sound-toggle"
+      type="button"
+      aria-label="Включить музыку"
+      aria-pressed="false"
+      title="Музыка"
+    >
       <span class="sound-bars" aria-hidden="true">
         <i></i><i></i><i></i>
       </span>
@@ -33,7 +45,7 @@
       <section class="cover" id="cover" aria-labelledby="cover-title">
         <div class="cover-copy">
           <p class="eyebrow"><span aria-hidden="true">✦</span> маленький сюрприз для тебя</p>
-          <h1 id="cover-title">С Новым годом,<br><em>моя хорошая!</em></h1>
+          <h1 id="cover-title">С Новым годом,<br /><em>моя хорошая!</em></h1>
           <p class="intro">
             Ты делаешь даже обычные дни чуточку светлее. Тут спрятано кое-что тёплое —
             специально для тебя. Готова открыть?
@@ -52,43 +64,49 @@
           <svg class="anime-girls" viewBox="0 0 340 320" focusable="false">
             <defs>
               <g id="anime-chibi">
-                <ellipse cx="110" cy="276" rx="43" ry="8" fill="#0c1620" opacity=".3"></ellipse>
-                <path d="M58 103C41 56 67 27 108 27c46 0 67 34 52 80 20 48 7 104-18 134l-71-3c-27-33-35-87-13-135Z" fill="#9f4b2f" stroke="#392c48" stroke-width="5" stroke-linejoin="round"></path>
-                <path d="m81 230-3 31-15 13h39l5-44m31 0 7 31 16 13h-42l-7-44" fill="#f3d9d3" stroke="#392c48" stroke-width="4" stroke-linejoin="round"></path>
-                <path d="m61 275 1 9h43l-2-10m45 0-1 10h43l-3-9" fill="#7a526b" stroke="#392c48" stroke-width="4" stroke-linejoin="round"></path>
-                <path d="M70 167c10-11 24-17 39-17s31 6 41 17l18 68c-31 25-84 25-115 0l17-68Z" fill="#7797a7" stroke="#392c48" stroke-width="5" stroke-linejoin="round"></path>
-                <path d="m83 168 26 29 28-29-8 71h-38l-8-71Z" fill="#f1c7d5"></path>
-                <path d="M70 180c-15 8-24 26-23 45l18 19 18-10-5-42m71-12c15 8 24 26 23 45l-18 19-18-10 5-42" fill="#7797a7" stroke="#392c48" stroke-width="5" stroke-linejoin="round"></path>
-                <circle cx="48" cy="242" r="10" fill="#ffe0d2" stroke="#392c48" stroke-width="3"></circle>
-                <circle cx="159" cy="242" r="10" fill="#ffe0d2" stroke="#392c48" stroke-width="3"></circle>
-                <ellipse cx="109" cy="104" rx="43" ry="53" fill="#ffe0d2" stroke="#392c48" stroke-width="4"></ellipse>
-                <path d="M66 96c3-39 24-61 47-61 28 0 47 20 49 57-15-9-24-20-28-34-11 20-37 34-68 38Z" fill="#c66a3b" stroke="#392c48" stroke-width="4" stroke-linejoin="round"></path>
-                <path d="M69 83c-12-34 7-54 21-58 3 19 1 37-6 53m71 8c14-31 1-52-12-59-5 19-3 37 2 53" fill="#c66a3b" stroke="#392c48" stroke-width="4" stroke-linecap="round"></path>
-                <path d="M70 73c10-27 30-40 48-40 23 0 39 13 47 38l-16 7c-9-12-19-20-30-24-12 13-27 21-46 25l-3-6Z" fill="#edaa68" stroke="#392c48" stroke-width="4" stroke-linejoin="round"></path>
-                <circle cx="109" cy="34" r="9" fill="#f2c887" stroke="#392c48" stroke-width="3"></circle>
+                <ellipse cx="110" cy="276" rx="43" ry="8" fill="#0c1620" opacity=".3" />
+                <path
+                  d="M58 103C41 56 67 27 108 27c46 0 67 34 52 80 20 48 7 104-18 134l-71-3c-27-33-35-87-13-135Z"
+                  fill="#9f4b2f"
+                  stroke="#392c48"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+                <path d="m81 230-3 31-15 13h39l5-44m31 0 7 31 16 13h-42l-7-44" fill="#f3d9d3" stroke="#392c48" stroke-width="4" stroke-linejoin="round" />
+                <path d="m61 275 1 9h43l-2-10m45 0-1 10h43l-3-9" fill="#7a526b" stroke="#392c48" stroke-width="4" stroke-linejoin="round" />
+                <path d="M70 167c10-11 24-17 39-17s31 6 41 17l18 68c-31 25-84 25-115 0l17-68Z" fill="#7797a7" stroke="#392c48" stroke-width="5" stroke-linejoin="round" />
+                <path d="m83 168 26 29 28-29-8 71h-38l-8-71Z" fill="#f1c7d5" />
+                <path d="M70 180c-15 8-24 26-23 45l18 19 18-10-5-42m71-12c15 8 24 26 23 45l-18 19-18-10 5-42" fill="#7797a7" stroke="#392c48" stroke-width="5" stroke-linejoin="round" />
+                <circle cx="48" cy="242" r="10" fill="#ffe0d2" stroke="#392c48" stroke-width="3" />
+                <circle cx="159" cy="242" r="10" fill="#ffe0d2" stroke="#392c48" stroke-width="3" />
+                <ellipse cx="109" cy="104" rx="43" ry="53" fill="#ffe0d2" stroke="#392c48" stroke-width="4" />
+                <path d="M66 96c3-39 24-61 47-61 28 0 47 20 49 57-15-9-24-20-28-34-11 20-37 34-68 38Z" fill="#c66a3b" stroke="#392c48" stroke-width="4" stroke-linejoin="round" />
+                <path d="M69 83c-12-34 7-54 21-58 3 19 1 37-6 53m71 8c14-31 1-52-12-59-5 19-3 37 2 53" fill="#c66a3b" stroke="#392c48" stroke-width="4" stroke-linecap="round" />
+                <path d="M70 73c10-27 30-40 48-40 23 0 39 13 47 38l-16 7c-9-12-19-20-30-24-12 13-27 21-46 25l-3-6Z" fill="#edaa68" stroke="#392c48" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="109" cy="34" r="9" fill="#f2c887" stroke="#392c48" stroke-width="3" />
                 <g class="anime-eyes">
-                  <ellipse cx="92" cy="109" rx="6" ry="10" fill="#49334f"></ellipse>
-                  <ellipse cx="126" cy="109" rx="6" ry="10" fill="#49334f"></ellipse>
-                  <circle cx="94" cy="105" r="2.3" fill="#fff8ef"></circle>
-                  <circle cx="128" cy="105" r="2.3" fill="#fff8ef"></circle>
+                  <ellipse cx="92" cy="109" rx="6" ry="10" fill="#49334f" />
+                  <ellipse cx="126" cy="109" rx="6" ry="10" fill="#49334f" />
+                  <circle cx="94" cy="105" r="2.3" fill="#fff8ef" />
+                  <circle cx="128" cy="105" r="2.3" fill="#fff8ef" />
                 </g>
-                <ellipse cx="79" cy="126" rx="7" ry="3.5" fill="#ee9fae" opacity=".65"></ellipse>
-                <ellipse cx="139" cy="126" rx="7" ry="3.5" fill="#ee9fae" opacity=".65"></ellipse>
-                <path d="M103 134c4 4 9 4 13 0" fill="none" stroke="#a95772" stroke-width="3" stroke-linecap="round"></path>
-                <path d="M88 164c12 7 29 7 42 0" fill="none" stroke="#f4d9df" stroke-width="4" stroke-linecap="round"></path>
-                <path d="m144 165 12-10 8 9-12 11 11 7-8 9-14-12" fill="#f1c7d5"></path>
-                <path d="m155 152 6-9 7 6-5 9" fill="#f3d28f"></path>
+                <ellipse cx="79" cy="126" rx="7" ry="3.5" fill="#ee9fae" opacity=".65" />
+                <ellipse cx="139" cy="126" rx="7" ry="3.5" fill="#ee9fae" opacity=".65" />
+                <path d="M103 134c4 4 9 4 13 0" fill="none" stroke="#a95772" stroke-width="3" stroke-linecap="round" />
+                <path d="M88 164c12 7 29 7 42 0" fill="none" stroke="#f4d9df" stroke-width="4" stroke-linecap="round" />
+                <path d="m144 165 12-10 8 9-12 11 11 7-8 9-14-12" fill="#f1c7d5" />
+                <path d="m155 152 6-9 7 6-5 9" fill="#f3d28f" />
               </g>
             </defs>
             <g class="anime-float anime-float-one">
               <g transform="translate(3 14) scale(.88)">
-                <use href="#anime-chibi"></use>
+                <use href="#anime-chibi" />
               </g>
             </g>
             <g class="anime-float anime-float-two">
               <g transform="translate(175 87) scale(.58)">
-                <use href="#anime-chibi"></use>
-                <path d="m151 60 8-10 8 10-8 10-8-10Z" fill="#f3d28f" stroke="#392c48" stroke-width="3"></path>
+                <use href="#anime-chibi" />
+                <path d="m151 60 8-10 8 10-8 10-8-10Z" fill="#f3d28f" stroke="#392c48" stroke-width="3" />
               </g>
             </g>
           </svg>
@@ -155,7 +173,7 @@
         <div class="closing">
           <span class="closing-star" aria-hidden="true">✦</span>
           <p>
-            Ты чудесная — не за что-то, а просто потому что ты есть.<br>
+            Ты чудесная — не за что-то, а просто потому что ты есть.<br />
             Спасибо, что в моей жизни есть ты. Очень тебя ценю и крепко обнимаю!
           </p>
           <span class="signature">Твой Саня <span aria-hidden="true">♡</span></span>
@@ -164,8 +182,57 @@
           </button>
           <p class="toast" id="toast" role="status" aria-live="polite"></p>
         </div>
+
+        <section class="final-surprise" aria-labelledby="final-surprise-title">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> и ещё кое-что от сердца</p>
+          <h2 id="final-surprise-title">Для тебя, <em>Лерка</em></h2>
+          <p class="surprise-hint">В самом конце я оставил для тебя ещё одно письмо.</p>
+          <button
+            class="primary-button surprise-button"
+            id="reveal-surprise"
+            type="button"
+            aria-expanded="false"
+            aria-controls="surprise-letter"
+          >
+            Открыть последний сюрприз <span aria-hidden="true">♡</span>
+          </button>
+          <div class="surprise-particles" aria-hidden="true">
+            <span>♡</span><span>✦</span><span>♡</span><span>✧</span>
+            <span>♡</span><span>✦</span><span>♡</span><span>✧</span>
+          </div>
+          <article class="surprise-letter hidden" id="surprise-letter" aria-hidden="true">
+            <p>
+              Лер, этот небольшой подарок в виде открытки я сделал сам, своими руками.
+              Финансовых и материальных возможностей у меня пока не так много, и я решил
+              сделать подарок своими руками — такое я делаю очень редко, так как я не
+              творческая личность. Я вложил в него душу и старался искренне выразить свои
+              мысли.
+            </p>
+            <p>
+              В 2026 году мы с тобой очень хорошо сблизились. Были ссоры, недопонимания,
+              конфликты — это, к сожалению, неизбежно, но это только укрепляет наше с
+              тобой общение. Я искренне рад, что у меня в жизни есть ты — самый близкий
+              мне человек, которому я могу доверить всё что угодно, рассказать всё,
+              высказать свою точку зрения и мнение, будучи уверенным, что ты меня
+              поддержишь либо вправишь мозги на место в нужный момент.
+            </p>
+            <p>
+              Я знаю, сколько всего ты пережила в этом году, и восхищаюсь тем, насколько
+              ты сильная, как ты не отчаивалась и шла вперёд. По мере нашего общения я
+              понял, что дорожу тобой и что ты для меня очень много значишь, даже если
+              я не показываю этого.
+            </p>
+            <p>
+              Желаю тебе безумно хорошо отпраздновать Новый год, проводить старый и
+              встретить новый, 2027 год, с улыбкой на лице и с пользой. Пусть все твои
+              планы реализуются.
+            </p>
+            <p class="surprise-signoff">
+              Дорогая, любимая Лерка, поздравляю тебя с наступающим 2027 годом!
+            </p>
+          </article>
+        </section>
       </section>
     </main>
-  
-
-</body></html>
+  </body>
+</html>

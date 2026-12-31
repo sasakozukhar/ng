@@ -6,6 +6,9 @@ const openingEffect = document.querySelector("#opening-effect");
 const envelope = document.querySelector("#envelope");
 const toast = document.querySelector("#toast");
 const copyButton = document.querySelector("#copy-greeting");
+const surpriseButton = document.querySelector("#reveal-surprise");
+const surpriseLetter = document.querySelector("#surprise-letter");
+const finalSurprise = document.querySelector(".final-surprise");
 const soundToggle = document.querySelector("#sound-toggle");
 const telegram = window.Telegram?.WebApp;
 
@@ -266,6 +269,23 @@ document.querySelectorAll(".wish-card").forEach((card) => {
     const isExpanded = card.getAttribute("aria-expanded") === "true";
     card.setAttribute("aria-expanded", String(!isExpanded));
   });
+});
+
+surpriseButton.addEventListener("click", () => {
+  const isExpanded = surpriseButton.getAttribute("aria-expanded") === "true";
+  surpriseButton.setAttribute("aria-expanded", String(!isExpanded));
+  surpriseLetter.classList.toggle("hidden", isExpanded);
+  surpriseLetter.setAttribute("aria-hidden", String(isExpanded));
+  finalSurprise.classList.toggle("is-revealed", !isExpanded);
+  surpriseButton.innerHTML = isExpanded
+    ? 'Открыть последний сюрприз <span aria-hidden="true">♡</span>'
+    : 'Спрятать письмо <span aria-hidden="true">↑</span>';
+
+  if (!isExpanded) {
+    window.setTimeout(() => {
+      surpriseLetter.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 50);
+  }
 });
 
 copyButton.addEventListener("click", async () => {
