@@ -2,13 +2,30 @@
 
 Бот отправляет сообщение и кнопку Web App при команде `/start`. Кнопка открывает открытку на GitHub Pages.
 
-## 1. Добавь файлы бота в GitHub
+## 1. Файлы бота
 
-Добавь папку `bot` вместе с `server.mjs` и `package.json` в репозиторий `sasakozukhar/ng`. Папка `bot` не меняет настройки GitHub Pages: страница продолжает публиковаться из корня репозитория.
+Файлы бота находятся в папке `bot` репозитория `sasakozukhar/ng`. Папка `bot` не меняет настройки GitHub Pages: страница продолжает публиковаться из корня репозитория.
 
 Если прежний токен отозван, создай новый в личном чате с `@BotFather`: `/mybots` → `@NE_KAWA_bot` → **API Token**. Не отправляй токен в чат и не публикуй его.
 
-## 2. Разверни сервис на Render
+## 2. Разверни сервис
+
+Можно оставить Render или использовать Cloudflare Workers. Бесплатный Render засыпает после простоя; Worker подходит, если нужна обработка webhook без постоянно работающего сервера.
+
+### Вариант A: Cloudflare Workers
+
+1. Войди в [Cloudflare](https://dash.cloudflare.com/) и открой **Workers & Pages** → **Create application** → **From Git repository**.
+2. Подключи репозиторий `sasakozukhar/ng` и укажи корневую папку `bot`. Команда сборки — `npm install`, команда деплоя — `npm run deploy`.
+3. В настройках Worker открой **Settings** → **Variables and Secrets** и добавь:
+   - `BOT_TOKEN` — токен от `@BotFather`, именно как **Secret**;
+   - `WEBHOOK_SECRET` — случайная строка из латинских букв, цифр, `_` или `-` (1–256 символов), тоже как **Secret**. Для генерации в PowerShell: `[guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")`;
+   - `WEB_APP_URL` — `https://sasakozukhar.github.io/ng/` как обычную переменную.
+4. Дождись деплоя и скопируй HTTPS-адрес Worker вида `https://имя.аккаунт.workers.dev`.
+5. Проверь в браузере адрес `https://имя.аккаунт.workers.dev/healthz`: должен появиться ответ `{"status":"ok"}`.
+
+Worker ещё не получает сообщения бота, пока Telegram webhook не переключён на его адрес. Для переключения используй раздел 3 ниже. Старый Render-сервис пока не удаляй.
+
+### Вариант B: Render
 
 1. Войди или зарегистрируйся на [render.com](https://render.com/).
 2. Создай **New → Web Service** и подключи репозиторий `sasakozukhar/ng`.
@@ -23,7 +40,7 @@
 
 ## 3. Подключи webhook к Telegram
 
-Открой PowerShell на своём компьютере и выполни команды ниже. Вставь адрес Render и то же значение `WEBHOOK_SECRET`, которое указано в настройках сервиса. Токен вводится скрыто и не отправляется другим людям.
+Открой PowerShell на своём компьютере и выполни команды ниже. В `$serviceUrl` вставь адрес выбранного сервиса: Render или Cloudflare Worker. Введи то же значение `WEBHOOK_SECRET`, которое сохранил в настройках сервиса. Токен вводится скрыто; не отправляй его в чат и не публикуй.
 
 ```powershell
 $tokenSecure = Read-Host "Вставь токен из BotFather" -AsSecureString
