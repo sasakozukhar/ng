@@ -1,6 +1,6 @@
 const WEBHOOK_PATH = "/telegram-webhook";
 const MAX_BODY_SIZE = 1024 * 1024;
-const WEB_APP_VERSION = "20261230-ginger";
+const WEB_APP_VERSION = "20261231-touch";
 
 function jsonResponse(status, body) {
   return new Response(JSON.stringify(body), {
